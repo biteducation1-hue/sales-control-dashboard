@@ -330,12 +330,12 @@ code{direction:ltr;unicode-bidi:isolate;background:#0d1216;border-radius:5px;pad
     DAYS.forEach(function(d,i){var x=byd[d];var h=x?Math.round(x.n/max*100):0;var ly=LYd[i]==null?-999:Math.round(LYd[i]/max*100);
       bars+='<div class="mo-bar" title="'+d+(x?': '+x.n+' הזמנות':'')+(LYd[i]==null?' · אחרי סיום המבצע':' · שנה שעברה: '+LYd[i])+'"><div class="mo-col"><i style="height:'+h+'%"></i><u style="bottom:'+ly+'%"></u></div><small>'+d.split("/")[0]+'</small></div>';
       if(x){tot+=x.n;rev+=x.r;unl+=x.u||0;rows+='<tr><td>'+(i+1)+'</td><td>'+d+'</td><td>'+x.n+'</td><td><b>'+tot+'</b></td><td>'+rev.toLocaleString("en-US")+' ₪</td><td>'+(LY[i]==null?'–':LY[i])+'</td></tr>';}});
-    var day=MO_DATA.length,lyAt=LY[day-1]||0;
+    var day=MO_DATA.length,lyAt=LY[Math.min(day,16)-1]||0;
     document.getElementById("mo-upd").textContent="עודכן: "+MO_UPDATED;
     document.getElementById("mo-kpis").innerHTML=
       '<div class="kpi"><b>'+tot+'</b><span>הזמנות עד היום</span></div>'+
       '<div class="kpi"><b>'+rev.toLocaleString("en-US")+' ₪</b><span>הכנסות</span></div>'+
-      '<div class="kpi"><b>'+lyAt+'</b><span>שנה שעברה, אחרי '+day+' ימים</span></div>'+
+      '<div class="kpi"><b>'+lyAt+'</b><span>שנה שעברה, אחרי '+Math.min(day,16)+' ימים</span></div>'+
       '<div class="kpi"><b>'+LY_TOTAL+'</b><span>שנה שעברה כולל דצמבר (היעד)</span></div>'+
       '<div class="kpi"><b style="color:'+(tot>=LY_TOTAL?'var(--green)':'var(--coral)')+'">'+(tot>=LY_TOTAL?'✓':(LY_TOTAL-tot))+'</b><span>'+(tot>=LY_TOTAL?'עברנו את שנה שעברה':'חסרות ליעד')+'</span></div>'+
       '<div class="kpi"><b>'+Math.max(0,16-day)+'</b><span>ימים שנשארו</span></div>'+
