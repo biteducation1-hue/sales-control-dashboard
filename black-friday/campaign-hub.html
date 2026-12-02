@@ -372,8 +372,8 @@ code{direction:ltr;unicode-bidi:isolate;background:#0d1216;border-radius:5px;pad
   <script>
   (function(){
     /* M197: d=date, n=paid orders, oh=on-hold orders */
-    var UPD="01/12 · 20:00", PRICE=197;
-    var D=[{d:"22/11",n:6,oh:2},{d:"23/11",n:11,oh:0},{d:"24/11",n:5,oh:0},{d:"25/11",n:3,oh:0},{d:"26/11",n:3,oh:1},{d:"27/11",n:1,oh:0},{d:"28/11",n:3,oh:0},{d:"29/11",n:8,oh:0},{d:"30/11",n:12,oh:1},{d:"1/12",n:2,oh:1}];
+    var UPD="02/12 · 10:45", PRICE=197;
+    var D=[{d:"22/11",n:6,oh:2},{d:"23/11",n:11,oh:0},{d:"24/11",n:5,oh:0},{d:"25/11",n:3,oh:0},{d:"26/11",n:4,oh:1},{d:"27/11",n:1,oh:0},{d:"28/11",n:3,oh:0},{d:"29/11",n:8,oh:0},{d:"30/11",n:12,oh:1},{d:"1/12",n:2,oh:1}];
     var DAYS=["22/11","23/11","24/11","25/11","26/11","27/11","28/11","29/11","30/11","1/12","2/12"];
     var byd={};D.forEach(function(x){byd[x.d]=x});
     var max=Math.max.apply(null,D.map(function(x){return x.n}).concat([1]));
