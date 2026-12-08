@@ -40,18 +40,19 @@ def build_note(hdr,row,today,update=False,summary=''):
     if row[20].strip(): L+=["",f"👉 הערת המאמן לאיש המכירות: {row[20].strip()}"]
     return "\n".join(L)
 FU_TITLE='רכש בלאק 197 - דיבר עם מנטור'
+FU_DUE='2026-12-23'  # תאריך הפולואפ לכל מי שדיבר עם מנטור (החלטת בעל העסק)
 def set_followup(proxy_execute, deal):
-    # משימת הפולואפ (סוג '_') הפתוחה הקרובה בעסקה מקבלת את הכותרת הקבועה. אם אין – נוצרת אחת למחר, על שם בעל העסקה.
+    # משימת הפולואפ (סוג '_') הפתוחה הקרובה בעסקה מקבלת את הכותרת והתאריך הקבועים. אם אין – נוצרת אחת, על שם בעל העסקה.
     r,e=proxy_execute('GET',f'/deals/{deal}/activities','pipedrive',query_params={'done':0})
     if e: return 'error'
     acts=sorted([a for a in ((r or {}).get('data') or []) if a.get('type')=='_' and not a.get('done')],key=lambda a:a.get('due_date') or '9999')
     if acts:
-        if acts[0].get('subject')==FU_TITLE: return 'already'
-        _,ee=proxy_execute('PUT',f"/activities/{acts[0]['id']}",'pipedrive',body={'subject':FU_TITLE})
+        if acts[0].get('subject')==FU_TITLE and acts[0].get('due_date')==FU_DUE: return 'already'
+        _,ee=proxy_execute('PUT',f"/activities/{acts[0]['id']}",'pipedrive',body={'subject':FU_TITLE,'due_date':FU_DUE})
         return 'error' if ee else 'renamed'
     d,_=proxy_execute('GET',f'/deals/{deal}','pipedrive')
     owner=((d or {}).get('data') or {}).get('user_id',{}).get('id')
-    due=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=2,days=1)).strftime('%Y-%m-%d')
+    due=FU_DUE
     _,ee=proxy_execute('POST','/activities','pipedrive',body={'subject':FU_TITLE,'type':'_','deal_id':int(deal),'user_id':owner,'due_date':due})
     return 'error' if ee else 'created'
 def sync(run_composio_tool, proxy_execute, invoke_llm=None, dry=True, only_test=False, force=False):
