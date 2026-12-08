@@ -364,17 +364,21 @@ code{direction:ltr;unicode-bidi:isolate;background:#0d1216;border-radius:5px;pad
   <h3>מעקב מכירות · חודש בקהילה ב-197 ₪</h3>
   <div class="upd" id="m197-upd"></div>
   <div class="kpis" id="m197-kpis"></div>
-  <div class="mo-bars" id="m197-bars" style="grid-template-columns:repeat(16,minmax(0,1fr))"></div>
+  <div class="mo-bars" id="m197-bars" style="grid-template-columns:repeat(17,minmax(0,1fr))"></div>
   <div class="mo-leg"><span>הזמנות ביום</span></div>
   <div class="tbl-scroll" style="margin-top:12px"><table class="tbl"><thead><tr><th>תאריך</th><th>הזמנות</th><th>מצטבר</th><th>הכנסות מצטבר</th><th>ממתינות לתשלום (העברה)</th></tr></thead><tbody id="m197-rows"></tbody></table></div>
   <p class="small" style="margin-top:8px">מקור: הזמנות של מוצר 49620 (רכישה בעמוד) + מכירות טלפוניות ב-197 ₪ על מוצר 49621 מ-22/11, בסטטוס הושלמה/בעיבוד, ובנוסף 5 מכירות טלפוניות ב-197 ₪ שנעשו לפני ההשקה (11/11–19/11, מופיעות רק ב-Pipedrive). ההזמנה של משה ניסים (49830) שולמה בסמיט ועברה ל"הושלמה". הסה״כ תואם ל-Pipedrive. הזמנות "בהמתנה" (העברה בנקאית שעוד לא אושרה) מוצגות בעמודה נפרדת ולא נספרות.</p>
   </div>
+  <h3 class="mh" style="margin-top:22px">אפסייל: מ-197 למנוי שנתי</h3>
+  <div class="kpis" id="m197-up-kpis"></div>
+  <div class="tbl-scroll" style="margin-top:12px"><table class="tbl"><thead><tr><th>תאריך השדרוג</th><th>איך נסגר</th><th>איש מכירות</th><th>סכום</th></tr></thead><tbody id="m197-up-rows"></tbody></table></div>
+  <p class="small" style="margin-top:8px">קונה 197 שקנה אחר כך מנוי שנתי (מוצרים 44712 / 49617 באתר, או עסקה שנסגרה ב-Pipedrive), לפי התאמת טלפון. לא נספר מי שקנה שנתי ישר בלי לעבור ב-197. השדרוגים נספרים גם במעקב המנוי השנתי.</p>
   <script>
   (function(){
     /* M197: d=date, n=paid orders, oh=on-hold orders */
-    var UPD="06/12 · 15:40", PRICE=197;
-    var D=[{d:"11–19/11",n:5,oh:0},{d:"22/11",n:7,oh:1},{d:"23/11",n:11,oh:0},{d:"24/11",n:5,oh:0},{d:"25/11",n:3,oh:0},{d:"26/11",n:4,oh:1},{d:"27/11",n:1,oh:0},{d:"28/11",n:3,oh:0},{d:"29/11",n:8,oh:0},{d:"30/11",n:12,oh:1},{d:"1/12",n:2,oh:1},{d:"2/12",n:1,oh:0},{d:"3/12",n:1,oh:0},{d:"6/12",n:1,oh:0}];
-    var DAYS=["11–19/11","22/11","23/11","24/11","25/11","26/11","27/11","28/11","29/11","30/11","1/12","2/12","3/12","4/12","5/12","6/12"];
+    var UPD="08/12 · 11:44", PRICE=197;
+    var D=[{d:"11–19/11",n:5,oh:0},{d:"22/11",n:7,oh:1},{d:"23/11",n:11,oh:0},{d:"24/11",n:5,oh:0},{d:"25/11",n:3,oh:0},{d:"26/11",n:4,oh:1},{d:"27/11",n:1,oh:0},{d:"28/11",n:3,oh:0},{d:"29/11",n:8,oh:0},{d:"30/11",n:12,oh:1},{d:"1/12",n:2,oh:1},{d:"2/12",n:1,oh:0},{d:"3/12",n:1,oh:0},{d:"6/12",n:2,oh:0},{d:"7/12",n:1,oh:0}];
+    var DAYS=["11–19/11","22/11","23/11","24/11","25/11","26/11","27/11","28/11","29/11","30/11","1/12","2/12","3/12","4/12","5/12","6/12","7/12"];
     var byd={};D.forEach(function(x){byd[x.d]=x});
     var max=Math.max.apply(null,D.map(function(x){return x.n}).concat([1]));
     var tot=0,oh=0,rows="",bars="";
@@ -387,6 +391,15 @@ code{direction:ltr;unicode-bidi:isolate;background:#0d1216;border-radius:5px;pad
       '<div class="kpi"><b>'+(tot*PRICE).toLocaleString("en-US")+' ₪</b><span>הכנסות</span></div>'+
       '<div class="kpi"><b style="color:'+(oh?'var(--coral)':'var(--green)')+'">'+oh+'</b><span>ממתינות לתשלום</span></div>'+
       '<div class="kpi"><b>'+tot+'</b><span>לקוחות לשיחת "סיכום חודש" ב-21–24/12</span></div>';
+    /* UP: 197 buyers who upgraded to annual */
+    var UP=[{d:"1/12",how:"קנה לבד בעמוד השנתי",who:"Roy",r:2890},{d:"3/12",how:"נסגר בטלפון",who:"ראובן",r:2890}];
+    var upr=0,uprows="";UP.forEach(function(u){upr+=u.r;uprows+='<tr><td>'+u.d+'</td><td>'+u.how+'</td><td>'+u.who+'</td><td>'+u.r.toLocaleString("en-US")+' ₪</td></tr>';});
+    document.getElementById("m197-up-kpis").innerHTML=
+      '<div class="kpi"><b>'+UP.length+'</b><span>שדרגו לשנתי</span></div>'+
+      '<div class="kpi"><b>'+upr.toLocaleString("en-US")+' ₪</b><span>הכנסות מאפסייל</span></div>'+
+      '<div class="kpi"><b>'+(UP.length/tot*100).toFixed(1)+'%</b><span>מתוך '+tot+' קוני 197</span></div>'+
+      '<div class="kpi"><b>'+(tot*PRICE+upr).toLocaleString("en-US")+' ₪</b><span>סה״כ הכנסות מקוני 197</span></div>';
+    document.getElementById("m197-up-rows").innerHTML=uprows;
     document.getElementById("m197-bars").innerHTML=bars;
     document.getElementById("m197-rows").innerHTML=rows;
   })();
