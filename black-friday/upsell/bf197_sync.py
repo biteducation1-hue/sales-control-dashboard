@@ -39,6 +39,21 @@ def build_note(hdr,row,today,update=False,summary=''):
         if row[j].strip(): L.append(f"{lab}: {row[j].strip()}")
     if row[20].strip(): L+=["",f"👉 הערת המאמן לאיש המכירות: {row[20].strip()}"]
     return "\n".join(L)
+FU_TITLE='רכש בלאק 197 - דיבר עם מנטור'
+def set_followup(proxy_execute, deal):
+    # משימת הפולואפ (סוג '_') הפתוחה הקרובה בעסקה מקבלת את הכותרת הקבועה. אם אין – נוצרת אחת למחר, על שם בעל העסקה.
+    r,e=proxy_execute('GET',f'/deals/{deal}/activities','pipedrive',query_params={'done':0})
+    if e: return 'error'
+    acts=sorted([a for a in ((r or {}).get('data') or []) if a.get('type')=='_' and not a.get('done')],key=lambda a:a.get('due_date') or '9999')
+    if acts:
+        if acts[0].get('subject')==FU_TITLE: return 'already'
+        _,ee=proxy_execute('PUT',f"/activities/{acts[0]['id']}",'pipedrive',body={'subject':FU_TITLE})
+        return 'error' if ee else 'renamed'
+    d,_=proxy_execute('GET',f'/deals/{deal}','pipedrive')
+    owner=((d or {}).get('data') or {}).get('user_id',{}).get('id')
+    due=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=2,days=1)).strftime('%Y-%m-%d')
+    _,ee=proxy_execute('POST','/activities','pipedrive',body={'subject':FU_TITLE,'type':'_','deal_id':int(deal),'user_id':owner,'due_date':due})
+    return 'error' if ee else 'created'
 def sync(run_composio_tool, proxy_execute, invoke_llm=None, dry=True, only_test=False, force=False):
     r,e=run_composio_tool('GOOGLESHEETS_BATCH_GET',{'spreadsheet_id':SID,'ranges':["'שיחות'!A1:Z200"]})
     if e: return {'error':e}
@@ -68,5 +83,6 @@ def sync(run_composio_tool, proxy_execute, invoke_llm=None, dry=True, only_test=
             {'range':f"'שיחות'!W{i}",'values':[['הועבר ✔']]},
             {'range':f"'שיחות'!Y{i}",'values':[[h]]},
             {'range':f"'שיחות'!Z{i}",'values':[[summary]]}]})
-        out[key].append([row[1],deal])
+        fu=set_followup(proxy_execute,deal) if not sent else ''
+        out[key].append([row[1],deal,fu])
     return out
