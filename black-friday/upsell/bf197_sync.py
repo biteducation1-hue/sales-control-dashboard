@@ -40,12 +40,14 @@ def build_note(hdr,row,today,update=False,summary=''):
 FU_TITLE='רכש בלאק 197 - דיבר עם מנטור'
 FU_DUE='2026-12-23'  # תאריך הפולואפ לכל מי שדיבר עם מנטור (החלטת בעל העסק)
 def set_followup(proxy_execute, deal):
-    # משימת הפולואפ (סוג '_') הפתוחה הקרובה בעסקה מקבלת את הכותרת והתאריך הקבועים. אם אין – נוצרת אחת, על שם בעל העסקה.
+    # משימת מעקב המונית (סוג '_', בלי שעה) מקבלת את הכותרת והתאריך הקבועים. אחרת נוצרת משימה חדשה על שם בעל העסקה, לצד מה שכבר קבעו.
     r,e=proxy_execute('GET',f'/deals/{deal}/activities','pipedrive',query_params={'done':0})
     if e: return 'error'
-    acts=sorted([a for a in ((r or {}).get('data') or []) if a.get('type')=='_' and not a.get('done')],key=lambda a:a.get('due_date') or '9999')
+    acts=[a for a in ((r or {}).get('data') or []) if a.get('type')=='_' and not a.get('done')]
+    if any(a.get('subject')==FU_TITLE for a in acts): return 'already'
+    # משימה שאיש מכירות קבע ידנית (יש לה שעה, או שלא נוצרה בפעולה המונית) – לא נוגעים בה. רק משימות המעקב ההמוניות בלי שעה מקבלות שם ותאריך חדשים.
+    acts=sorted([a for a in acts if a.get('reference_type')=='bulk-actions' and not (a.get('due_time') or '').strip()],key=lambda a:a.get('due_date') or '9999')
     if acts:
-        if acts[0].get('subject')==FU_TITLE and acts[0].get('due_date')==FU_DUE: return 'already'
         _,ee=proxy_execute('PUT',f"/activities/{acts[0]['id']}",'pipedrive',body={'subject':FU_TITLE,'due_date':FU_DUE})
         return 'error' if ee else 'renamed'
     d,_=proxy_execute('GET',f'/deals/{deal}','pipedrive')
