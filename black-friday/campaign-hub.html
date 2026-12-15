@@ -372,8 +372,9 @@ code{direction:ltr;unicode-bidi:isolate;background:#0d1216;border-radius:5px;pad
   </div>
   <h3 class="mh" style="margin-top:22px">אפסייל: מה קנו קוני ה-197 אחרי זה (כל מוצר)</h3>
   <div class="kpis" id="m197-up-kpis"></div>
-  <div class="tbl-scroll" style="margin-top:12px"><table class="tbl"><thead><tr><th>תאריך</th><th>מה קנה</th><th>הזמנה</th><th>סכום</th></tr></thead><tbody id="m197-up-rows"></tbody></table></div>
+  <div class="tbl-scroll" style="margin-top:12px"><table class="tbl"><thead><tr><th>תאריך</th><th>לקוח (דיל בפייפדרייב)</th><th>מה קנה</th><th>מי סגר</th><th>סכום</th></tr></thead><tbody id="m197-up-rows"></tbody></table></div>
   <p class="small" style="margin-top:8px">כל הזמנה ששולמה באתר על ידי לקוח שקנה קודם 197 (מוצרים 49620 / 49621), מכל מוצר, לפי מספר הלקוח באתר. לא נספר מה שקנה לפני ה-197. לקוח שקנה עם חשבון אחר (אימייל אחר) לא נתפס כאן. השדרוגים לשנתי נספרים גם במעקב המנוי השנתי.</p>
+  <script src="upsell-data.js"></script>
   <script>
   (function(){
     /* M197: d=date, n=paid orders, oh=on-hold orders */
@@ -393,8 +394,8 @@ code{direction:ltr;unicode-bidi:isolate;background:#0d1216;border-radius:5px;pad
       '<div class="kpi"><b style="color:'+(oh?'var(--coral)':'var(--green)')+'">'+oh+'</b><span>ממתינות לתשלום</span></div>'+
       '<div class="kpi"><b>'+tot+'</b><span>לקוחות לשיחת "סיכום חודש" ב-21–24/12</span></div>';
     /* UP: 197 buyers who upgraded to annual */
-    var UP=[{d:"1/12",how:"מנוי שנתי בלאק פריידי",who:"50092",r:2890},{d:"3/12",how:"מנוי שנתי בלאק פריידי",who:"50151",r:2890},{d:"13/12",how:"מנוי שנתי + 3 פגישות זום אישיות",who:"50202",r:6390},{d:"14/12",how:"פוקוס טריידר · מסלול יד ביד",who:"50244",r:45000},{d:"14/12",how:"גאן מאסטר קוד",who:"50252",r:8655},{d:"15/12",how:"פוקוס טריידר גולד + גאן מאסטר קוד",who:"50307",r:15000}];
-    var upr=0,uprows="";UP.forEach(function(u){upr+=u.r;uprows+='<tr><td>'+u.d+'</td><td>'+u.how+'</td><td>'+u.who+'</td><td>'+u.r.toLocaleString("en-US")+' ₪</td></tr>';});
+    var UP=window.UP||[];
+    var upr=0,uprows="";UP.forEach(function(u){upr+=u.r;uprows+='<tr><td>'+u.d+'</td><td><a href="https://biteducation.pipedrive.com/deal/'+u.deal+'" target="_blank" rel="noopener">'+u.nm+' ↗</a></td><td>'+u.how+'</td><td>'+u.who+'</td><td>'+u.r.toLocaleString("en-US")+' ₪</td></tr>';});
     document.getElementById("m197-up-kpis").innerHTML=
       '<div class="kpi"><b>'+UP.length+'</b><span>קוני 197 שקנו עוד מוצר</span></div>'+
       '<div class="kpi"><b>'+upr.toLocaleString("en-US")+' ₪</b><span>הכנסות מאפסייל</span></div>'+
