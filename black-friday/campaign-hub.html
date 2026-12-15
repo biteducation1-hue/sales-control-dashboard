@@ -373,7 +373,7 @@ code{direction:ltr;unicode-bidi:isolate;background:#0d1216;border-radius:5px;pad
   <h3 class="mh" style="margin-top:22px">אפסייל: מה קנו קוני ה-197 אחרי זה (כל מוצר)</h3>
   <div class="kpis" id="m197-up-kpis"></div>
   <div class="tbl-scroll" style="margin-top:12px"><table class="tbl"><thead><tr><th>תאריך</th><th>לקוח (דיל בפייפדרייב)</th><th>מה קנה</th><th>מי סגר</th><th>סכום</th></tr></thead><tbody id="m197-up-rows"></tbody></table></div>
-  <p class="small" style="margin-top:8px">כל הזמנה ששולמה באתר על ידי לקוח שקנה קודם 197 (מוצרים 49620 / 49621), מכל מוצר, לפי מספר הלקוח באתר. לא נספר מה שקנה לפני ה-197. לקוח שקנה עם חשבון אחר (אימייל אחר) לא נתפס כאן. השדרוגים לשנתי נספרים גם במעקב המנוי השנתי.</p>
+  <p class="small" style="margin-top:8px">"ותיק" = היה לו חשבון באתר לפני ה-197 (8 מתוך 67 קוני 197). כל הזמנה ששולמה באתר על ידי לקוח שקנה קודם 197 (מוצרים 49620 / 49621), מכל מוצר, לפי מספר הלקוח באתר. לא נספר מה שקנה לפני ה-197. לקוח שקנה עם חשבון אחר (אימייל אחר) לא נתפס כאן. השדרוגים לשנתי נספרים גם במעקב המנוי השנתי.</p>
   <script src="upsell-data.js"></script>
   <script>
   (function(){
@@ -395,12 +395,15 @@ code{direction:ltr;unicode-bidi:isolate;background:#0d1216;border-radius:5px;pad
       '<div class="kpi"><b>'+tot+'</b><span>לקוחות לשיחת "סיכום חודש" ב-21–24/12</span></div>';
     /* UP: 197 buyers who upgraded to annual */
     var UP=window.UP||[];
-    var upr=0,uprows="";UP.forEach(function(u){upr+=u.r;uprows+='<tr><td>'+u.d+'</td><td><a href="https://biteducation.pipedrive.com/deal/'+u.deal+'" target="_blank" rel="noopener">'+u.nm+' ↗</a></td><td>'+u.how+'</td><td>'+u.who+'</td><td>'+u.r.toLocaleString("en-US")+' ₪</td></tr>';});
+    var VET=window.UP_VET197||0,NEWB=tot-VET,uprows="",upr=0,g={0:{n:0,r:0,rows:""},1:{n:0,r:0,rows:""}};
+    UP.forEach(function(u){var k=u.v?1:0;g[k].n++;g[k].r+=u.r;upr+=u.r;g[k].rows+='<tr><td>'+u.d+'</td><td><a href="https://biteducation.pipedrive.com/deal/'+u.deal+'" target="_blank" rel="noopener">'+u.nm+' ↗</a></td><td>'+u.how+'</td><td>'+u.who+'</td><td>'+u.r.toLocaleString("en-US")+' ₪</td></tr>';});
+    function hdr(t,x,base){return '<tr><td colspan="5" style="background:var(--green-dark);color:var(--green-light);font-weight:800">'+t+' · '+x.n+' קונים · '+x.r.toLocaleString("en-US")+' ₪ · '+(base?(x.n/base*100).toFixed(1):'0')+'% מתוך '+base+'</td></tr>';}
+    uprows=hdr("לקוחות חדשים (ה-197 היה הקנייה הראשונה)",g[0],NEWB)+g[0].rows+hdr("לקוחות ותיקים (קנו אצלנו לפני ה-197)",g[1],VET)+g[1].rows;
     document.getElementById("m197-up-kpis").innerHTML=
-      '<div class="kpi"><b>'+UP.length+'</b><span>קוני 197 שקנו עוד מוצר</span></div>'+
-      '<div class="kpi"><b>'+upr.toLocaleString("en-US")+' ₪</b><span>הכנסות מאפסייל</span></div>'+
-      '<div class="kpi"><b>'+(UP.length/tot*100).toFixed(1)+'%</b><span>מתוך '+tot+' קוני 197</span></div>'+
-      '<div class="kpi"><b>'+(tot*PRICE+upr).toLocaleString("en-US")+' ₪</b><span>סה״כ הכנסות מקוני 197</span></div>';
+      '<div class="kpi"><b>'+g[0].n+' · '+g[0].r.toLocaleString("en-US")+' ₪</b><span>אפסייל מלקוחות חדשים ('+(g[0].n/NEWB*100).toFixed(1)+'% מתוך '+NEWB+')</span></div>'+
+      '<div class="kpi"><b>'+g[1].n+' · '+g[1].r.toLocaleString("en-US")+' ₪</b><span>מלקוחות ותיקים ('+g[1].n+' מתוך '+VET+')</span></div>'+
+      '<div class="kpi"><b>'+(tot*PRICE+g[0].r).toLocaleString("en-US")+' ₪</b><span>197 + אפסייל חדשים</span></div>'+
+      '<div class="kpi"><b>'+(tot*PRICE+upr).toLocaleString("en-US")+' ₪</b><span>סה״כ מכל קוני 197</span></div>';
     document.getElementById("m197-up-rows").innerHTML=uprows;
     document.getElementById("m197-bars").innerHTML=bars;
     document.getElementById("m197-rows").innerHTML=rows;
